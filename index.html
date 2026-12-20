@@ -35,7 +35,8 @@ function ui(){
     const b=document.createElement('button');b.className='btn';
     if(g.work){b.style.borderColor=g.col;b.style.color=g.col;b.style.background=g.col+'1A';b.style.boxShadow=`0 0 18px ${g.col}44`}
     b.innerHTML=`<span class="dot" style="background:${g.work?g.col:'#475569'};box-shadow:${g.work?'0 0 10px '+g.col:'none'}"></span>${g.name} • ${g.work?'ACTIVE':'Idle'}`;
-    b.onclick=()=>{g.work=!g.work;ui();if(g.work&&g.url)open(g.url,'_blank')};
+    b.onclick=()=>{g.work=!g.work;ui();if(g.work&&g.url){const a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener';a.click()}
+};
     bar.appendChild(b);
   });
 }
@@ -53,7 +54,8 @@ for(let i=0;i<220;i++){
   miniPts.push({x:rad*Math.sin(p)*Math.cos(th),y:rad*Math.cos(p),z:rad*Math.sin(p)*Math.sin(th),sz:core?1.15:.85,sm:core?-2.1:1.2,core});
 }
 
-c.onclick=e=>{const r=c.getBoundingClientRect();nodes.forEach((n,i)=>{if(Math.hypot(e.clientX-r.left-n.x,e.clientY-r.top-n.y)<44){agents[i].work=!agents[i].work;ui();if(agents[i].work&&agents[i].url)open(agents[i].url,'_blank')}})};
+c.onclick=e=>{const r=c.getBoundingClientRect();nodes.forEach((n,i)=>{if(Math.hypot(e.clientX-r.left-n.x,e.clientY-r.top-n.y)<44){agents[i].work=!agents[i].work;ui();if(agents[i].work&&agents[i].url){const a=document.createElement('a');a.href=agents[i].url;a.target='_blank';a.rel='noopener';a.click()}
+}})};
 
 function loop(){
   t+=.014;ctx.fillStyle='rgba(2,4,10,.36)';ctx.fillRect(0,0,w,h);
