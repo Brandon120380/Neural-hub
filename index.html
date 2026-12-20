@@ -22,11 +22,11 @@
 const c=document.getElementById('hub'),ctx=c.getContext('2d');let w,h,cx,cy,t=0,nodes=[];
 const resize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cx=w/2;cy=h/2-20};addEventListener('resize',resize);resize();
 const agents=[
-  {name:'Daily Schedule',a:-Math.PI/2,work:false,col:'#00f5d4',url:''},
-  {name:'Emails & Dot',a:-Math.PI/2+Math.PI*.4,work:true,col:'#a855f7',url:''},
-  {name:'Finances',a:-Math.PI/2+Math.PI*.8,work:false,col:'#10b981',url:''},
-  {name:'Workouts',a:-Math.PI/2+Math.PI*1.2,work:false,col:'#ff2a85',url:''},
-  {name:'Side Hustle',a:-Math.PI/2+Math.PI*1.6,work:false,col:'#38bdf8',url:''}
+  {name:'Daily Schedule',a:-Math.PI/2,work:false,col:'#00f5d4',url:'https://app.notion.com/p/Daily-Schedule-43c7bd91aea080878e2ed374ca9ed090?source=copy_link'},
+  {name:'Emails & Dot',a:-Math.PI/2+Math.PI*.4,work:true,col:'#a855f7',url:'https://app.notion.com/p/43c7bd91aea080c2bbfcf5c45bd578bd?source=copy_link'},
+  {name:'Finances',a:-Math.PI/2+Math.PI*.8,work:false,col:'#10b981',url:'https://app.notion.com/p/Finances-43c7bd91aea08014b46cedd093686ad0?source=copy_link'},
+  {name:'Workouts',a:-Math.PI/2+Math.PI*1.2,work:false,col:'#ff2a85',url:'https://app.notion.com/p/Workouts-43c7bd91aea08070814efcf3e79a4adb?source=copy_link'},
+  {name:'Side Hustle',a:-Math.PI/2+Math.PI*1.6,work:false,col:'#38bdf8',url:'https://app.notion.com/p/Side-Hustle-43c7bd91aea080ff8bc5f78e45ce78d2?source=copy_link'}
 ];
 const bar=document.getElementById('bar');
 function ui(){
